@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+   <head>
+       <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>JEE MAINS AND ADVANCE</title>
+     <style>
+         body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+     </style>
+       <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collapsible Side Navigation Bar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color:yellow;">Dashboard</h2>
+        <ul>
+            <li><a href="#teachers" onclick="showSection('teachers')">Teachers Details</a></li>
+            <li><a href="#schedule" onclick="showSection('schedule')">Today's Schedule</a></li>
+            <li><a href="#timetable" onclick="showSection('timetable')">Timetable</a></li>
+            <li><a href="#feedback" onclick="showSection('feedback')">Feedback</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+        </div>
+    
+
+    <script src="bar.js"></script>
+</body>
+</html>
+       
+
+     <h1> <u>JEE MAINS AND ADVANCE</u> </h1>
+     <p>JEE Main is a screening exam to select the candidates who will be eligible to appear for JEE Advanced, which will serve as final exam to select candidates for admission into prestigious </p>
+
+           <script src="script.js"></script>
+       </body>
+       </html>
+
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><p id="teachers">Teachers, Subjects, and YouTube Channels</p></title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1><p id=Teachers> Subjects, and YouTube Channels</p></h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher Name</th>
+                    <th>Subject</th>
+                    <th>YouTube Channel</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Anand Kumar </td>
+                    <td>Mathematics</td>
+                    <td><a href="https://youtube.com/@i30jee28?feature=shared" target="_blank">super 30</a></td>
+                </tr>
+                <tr>
+                    <td>Ashish Arora </td>
+                    <td>physics</td>
+                    <td><a href="https://youtube.com/@physicsgalaxyworld?feature=shared" target="_blank">physics galaxy</a></td>
+                </tr>
+                
+                <tr>
+                    <td>MS Chouhan</td>
+                    <td>chemistry</td>
+                    <td><a href="https://youtube.com/@mschauhan558?feature=shared" target="_blank">FIITJEE</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><p id="schedule">YouTube Live Classes Schedule</p></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .schedule {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    
+       <ul id="schedule"></ul> <h2>Today's Live Classes Schedule</h2>
+        
+      <ol> <li><p>⏰🚨<a href ="https://youtube.com/playlist?list=PLYVDsiuOZP5rPQQlxpC_gOdBtdZ-p1zcO&feature=shared">rigid body dynamis from physics galaxly</a>
+          (10:30AM-2:00PM)</p></li> 
+          <li><p>⏰🚨<a href="https://youtube.com/playlist?list=PLbu_fGT0MPstunADGs8II-n8a9-jqMUiY&feature=shared">Aromatic hydrocarbons from unacademy</a>
+
+              
+ (2:00PM-4:00PM) </p></li>
+          <li><p>⏰🚨 <a href ="https://www.youtube.com/live/wM_-NbYW7Hg?feature=shared">permutations and combinations from vedantu</a>
+              (7:00PM-8:00PM)</p></li>
+      </ol> </div>
+
+    <script>
+        const API_KEY = 'YOUR_API_KEY';
+        const CHANNEL_ID = 'YOUR_CHANNEL_ID';
+        const url = `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&eventType=upcoming&type=video`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                const classList = document.getElementById('class-list');
+                data.items.forEach(item => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${item.snippet.title} - ${new Date(item.snippet.publishTime).toLocaleString()}`;
+                    classList.appendChild(listItem);
+                });
+            })
+            .catch(error => console.error('Error fetching data:', error));
+    </script>
+   
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Weightage Display</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Subject Weightage</h1>
+        <div class="subject">
+            <h2>Mathematics</h2>
+            <img src="maths.jpg" alt="Mathematics" class="subject-image">
+            
+        </div>
+        <div class="subject">
+            <h2>Physics</h2>
+            <img src="physics.jpg" alt="Physics" class="subject-image">
+        
+        </div>
+        <div class="subject">
+            <h2>Chemistry</h2>
+            <img src="chemistry.jpg" alt="Chemistry" class="subject-image">
+            
+        </div>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Advanced Study Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color:blue;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <h1><p id="timetable"></p>JEE Advanced Study Timetable for this week</div></h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Subject</th>
+                <th>Time</th>
+                <th>Topics</th>
+            </tr>
+        </thead>
+        <tbody id="timetable-body">
+            <!-- Timetable entries will be added here dynamically -->
+        </tbody>
+    </table>
+
+    <script>
+        const timetable = [
+            { day: "Monday", subject: "Physics", time: "10 AM - 12 PM", topics: "Kinematics" },
+            { day: "Monday", subject: "Chemistry", time: "1 PM - 3 PM", topics: "Periodic Table" },
+            { day: "Tuesday", subject: "Mathematics", time: "10 AM - 12 PM", topics: "Calculus" },
+            { day: "Tuesday", subject: "Physics", time: "1 PM - 3 PM", topics: "Laws of Motion" },
+            { day: "Wednesday", subject: "Chemistry", time: "10 AM - 12 PM", topics: "Stoichiometry" },
+            { day: "Wednesday", subject: "Mathematics", time: "1 PM - 3 PM", topics: "Algebra" },
+            { day: "Thursday", subject: "Physics", time: "10 AM - 12 PM", topics: "Work and Energy" },
+            { day: "Thursday", subject: "Chemistry", time: "1 PM - 3 PM", topics: "Thermodynamics" },
+            { day: "Friday", subject: "Mathematics", time: "10 AM - 12 PM", topics: "Trigonometry" },
+            { day: "Friday", subject: "Physics", time: "1 PM - 3 PM", topics: "Waves" },
+            { day: "Saturday", subject: "Chemistry", time: "10 AM - 12 PM", topics: "Chemical Bonding" },
+            { day: "Saturday", subject: "Mathematics", time: "1 PM - 3 PM", topics: "Coordinate Geometry" },
+            { day: "Sunday", subject: "", time: "", topics:"Rest and Revision" }
+        ];
+
+        const timetableBody = document.getElementById('timetable-body');
+
+        timetable.forEach(entry => {
+            const row = document.createElement('tr');
+            
+            const dayCell = document.createElement('td');
+            dayCell.textContent = entry.day;
+
+            const subjectCell = document.createElement('td');
+            subjectCell.textContent = entry.subject;
+
+            const timeCell = document.createElement('td');
+            timeCell.textContent = entry.time;
+
+            const topicsCell = document.createElement('td');
+            topicsCell.textContent = entry.topics;
+
+            row.appendChild(dayCell);
+            row.appendChild(subjectCell);
+            row.appendChild(timeCell);
+            row.appendChild(topicsCell);
+
+            timetableBody.appendChild(row);
+        });
+    </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Feedback Form</h1>
+        <form id="feedbackForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="feedback">Feedback:</label>
+            <textarea id="feedback" name="feedback" rows="4" required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="responseMessage"></div>
+    </div>
+
+    <script src="feedback.js"></script>
+</body>
+</html>
+    
+       
+
+</body>
+</html>
+
+
+
+       
